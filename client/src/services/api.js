@@ -2,10 +2,11 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
-  headers: {
-    "Content-Type": "application/json"
-  }
+  baseURL: `${
+    import.meta.env.DEV
+      ? "http://localhost:5000"
+      : "https://women-support-awareness-portal-1-64x7.onrender.com"
+  }/api`,
 });
 
 export default API;
