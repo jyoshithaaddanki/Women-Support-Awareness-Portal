@@ -14,6 +14,10 @@ import AdminRegister from "./pages/AdminRegister";
 import AdminDashboard from "./pages/AdminDashboard";
 import "./App.css";
 
+// LIVE BACKEND URL
+const API_BASE_URL =
+  "https://women-support-awareness-portal-1-64x7.onrender.com";
+
 // HOME PAGE
 function Home() {
   const [search, setSearch] = useState("");
@@ -110,7 +114,7 @@ function Helplines() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/helplines")
+    fetch(`${API_BASE_URL}/api/helplines`)
       .then(res => {
         if (!res.ok) throw new Error("Failed");
         return res.json();
@@ -147,7 +151,7 @@ function Schemes() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/schemes")
+    fetch(`${API_BASE_URL}/api/schemes`)
       .then(res => {
         if (!res.ok) throw new Error("Failed");
         return res.json();
@@ -186,7 +190,7 @@ function Awareness() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/awareness")
+    fetch(`${API_BASE_URL}/api/awareness`)
       .then(res => {
         if (!res.ok) throw new Error("Failed");
         return res.json();
@@ -227,7 +231,7 @@ function Resources() {
     const fetchResources = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/resources"
+          `${API_BASE_URL}/api/resources`
         );
 
         if (!response.ok) {
@@ -236,7 +240,6 @@ function Resources() {
 
         const data = await response.json();
 
-        // Backend GET /resources returns a direct array
         setItems(
           Array.isArray(data)
             ? data
