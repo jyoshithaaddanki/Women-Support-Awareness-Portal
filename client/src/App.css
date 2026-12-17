@@ -1,142 +1,95 @@
 
-/* ===== HOME PAGE - PROFESSIONAL THEME ===== */
+/* PROFESSIONAL INNER PAGES - ROSE & LAVENDER */
 
-.home-page {
+.page-container:not(.home-page):not(.sos-page):not(.forum-page) {
   min-height: 100vh;
-  background: linear-gradient(135deg, #fff0f6, #f0e6ff, #ffe4ef);
-  color: #49304f;
-  overflow-x: hidden;
+  padding: 45px 7%;
+  background: linear-gradient(135deg, #fff4f8 0%, #f5edff 55%, #fff8fc 100%);
+  color: #44304b;
 }
 
-/* Navigation */
-.home-page .navbar {
-  display: flex;
+.page-container > a:first-child {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 20px 6%;
-  background: linear-gradient(120deg, #84265f, #a74691);
-  box-shadow: 0 4px 18px rgba(100, 35, 100, 0.18);
-}
-
-.home-page .navbar h2,
-.home-page .navbar h1 {
-  color: white;
-}
-
-.home-page .navbar a {
-  color: white;
+  margin-bottom: 28px;
+  padding: 10px 18px;
+  border-radius: 25px;
+  background: white;
+  color: #963b79;
   font-weight: 600;
-  margin: 0 8px;
+  box-shadow: 0 4px 15px rgba(105,48,112,.09);
 }
 
-.home-page .navbar a:hover {
-  color: #ffe0ef;
+.page-container > h1 {
+  margin: 5px 0 30px;
+  color: #87366f;
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 750;
 }
 
-/* Hero section */
-.home-page .hero {
-  padding: 65px 7%;
-  text-align: center;
-  background: linear-gradient(120deg, #f7d8e9, #e7d8fa, #ffe5ef);
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 28px;
 }
 
-.home-page .hero h1 {
-  color: #79265f;
-  font-size: clamp(30px, 5vw, 48px);
-  margin-bottom: 18px;
+.category-card {
+  padding: 26px;
+  border: 1px solid #eed9eb;
+  border-radius: 20px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 8px 25px rgba(105,48,112,.09);
+  transition: transform .25s ease, box-shadow .25s ease;
 }
 
-.home-page .hero p {
-  color: #62436c;
-  font-size: 19px;
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(150,59,121,.16);
+}
+
+.category-card h2,
+.category-card h3 {
+  margin-bottom: 12px;
+  color: #87366f;
+  font-size: 21px;
+}
+
+.category-card p {
+  margin: 9px 0;
+  color: #715d77;
   line-height: 1.7;
 }
 
-/* Search box */
-.home-page .search-box {
-  max-width: 550px;
-  margin: 25px auto 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  background: white;
-  border: 2px solid #d9a8d2;
-  border-radius: 30px;
-  box-shadow: 0 5px 18px rgba(120, 50, 120, 0.12);
-}
-
-.home-page .search-box input {
-  width: 100%;
+.category-card a,
+.category-card button {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 18px;
   border: none;
-  outline: none;
-  background: transparent;
-  color: #49304f;
-  font-size: 16px;
+  border-radius: 25px;
+  background: linear-gradient(100deg, #963b79, #a45bb0);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
 }
 
-/* Services section */
-.home-page .categories {
-  padding: 45px 7%;
+.page-container > p {
+  color: #715d77;
+  line-height: 1.7;
 }
 
-.home-page .categories h2 {
-  color: #84265f;
-  text-align: center;
-  font-size: 30px;
-  margin-bottom: 30px;
-}
-
-.home-page .category-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 24px;
-}
-
-.home-page .category-card {
-  padding: 25px;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #ffffff, #fff0f7);
-  border: 1px solid #efd2e8;
-  box-shadow: 0 6px 20px rgba(115, 55, 120, 0.10);
-  color: #503451;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.home-page .category-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 25px rgba(130, 40, 110, 0.18);
-}
-
-.home-page .category-card h3 {
-  color: #8e286e;
-  margin: 12px 0;
-}
-
-.home-page .category-card p {
-  color: #654d69;
-  line-height: 1.6;
-}
-
-.home-page .category-card a {
-  color: #a12f80;
-  font-weight: 700;
-}
-
-/* Mobile responsive */
 @media (max-width: 600px) {
-  .home-page .navbar {
-    justify-content: center;
-    padding: 16px;
+  .page-container:not(.home-page):not(.sos-page):not(.forum-page) {
+    padding: 28px 5%;
   }
 
-  .home-page .hero {
-    padding: 40px 20px;
+  .category-grid {
+    grid-template-columns: 1fr;
   }
 
-  .home-page .categories {
-    padding: 30px 18px;
+  .category-card {
+    padding: 21px;
   }
 }
