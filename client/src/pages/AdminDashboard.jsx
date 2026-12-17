@@ -2,11 +2,27 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import API from "../services/api";
-import { LogOut, Plus, Trash2, RefreshCw, Pencil, Save, X } from "lucide-react";
+import {
+  LogOut, Plus, Trash2, RefreshCw, Pencil, Save, X,
+  BookOpen, Phone, Heart, MessageCircle, ShieldCheck
+} from "lucide-react";
+import {
+  BarChart, Bar, XAxis, YAxis,
+  CartesianGrid, Tooltip, ResponsiveContainer
+} from "recharts";
 
 function AdminDashboard() {
   const navigate = useNavigate();
+
   const [resources, setResources] = useState([]);
+  const [analytics, setAnalytics] = useState({
+    resources: 0,
+    schemes: 0,
+    helplines: 0,
+    awareness: 0,
+    forum: 0
+  });
+
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [editId, setEditId] = useState(null);
@@ -26,10 +42,23 @@ function AdminDashboard() {
     headers: { Authorization: `Bearer ${token}` }
   };
 
+  const getArray = (response) => {
+    const data = response?.data;
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data?.data)) return data.data;
+    return [];
+  };
+
   const loadResources = async () => {
     try {
       const response = await API.get("/resources");
-      setResources(response.data);
+      const data = getArray(response);
+      setResources(data);
+
+      setAnalytics((previous) => ({
+        ...previous,
+        resources: data.length
+      }));
     } catch (error) {
       setMessage("Unable to load resources.");
     } finally {
@@ -37,12 +66,43 @@ function AdminDashboard() {
     }
   };
 
+  const loadAnalytics = async () => {
+    const endpoints = [
+      { key: "schemes", url: "/schemes" },
+      { key: "helplines", url: "/helplines" },
+      { key: "awareness", url: "/awareness" },
+      { key: "forum", url: "/forum" }
+    ];
+
+    const results = await Promise.allSettled(
+      endpoints.map((item) => API.get(item.url))
+    );
+
+    setAnalytics((previous) => {
+      const updated = { ...previous };
+
+      results.forEach((result, index) => {
+        if (result.status === "fulfilled") {
+          updated[endpoints[index].key] = getArray(result.value).length;
+        }
+      });
+
+      return updated;
+    });
+  };
+
+  const refreshDashboard = () => {
+    loadResources();
+    loadAnalytics();
+  };
+
   useEffect(() => {
     if (!token) {
       navigate("/admin/login");
       return;
     }
-    loadResources();
+
+    refreshDashboard();
   }, []);
 
   const handleChange = (e) => {
@@ -59,7 +119,7 @@ function AdminDashboard() {
       await API.post("/resources", formData, authConfig);
       setMessage("Resource added successfully!");
       setFormData(initialForm);
-      loadResources();
+      refreshDashboard();
     } catch (error) {
       setMessage(error.response?.data?.message || "Unable to add resource.");
     }
@@ -86,7 +146,7 @@ function AdminDashboard() {
       setMessage("Resource updated successfully!");
       setEditId(null);
       setFormData(initialForm);
-      loadResources();
+      refreshDashboard();
     } catch (error) {
       setMessage(error.response?.data?.message || "Unable to update resource.");
     }
@@ -104,7 +164,7 @@ function AdminDashboard() {
     try {
       await API.delete(`/resources/${id}`, authConfig);
       setMessage("Resource deleted successfully!");
-      loadResources();
+      refreshDashboard();
     } catch (error) {
       setMessage("Unable to delete resource.");
     }
@@ -116,23 +176,69 @@ function AdminDashboard() {
     navigate("/admin/login");
   };
 
+  const statCards = [
+    { title: "Total Resources", count: analytics.resources, icon: <BookOpen />, color: "#8b5cf6" },
+    { title: "Government Schemes", count: analytics.schemes, icon: <ShieldCheck />, color: "#ec4899" },
+    { title: "Emergency Helplines", count: analytics.helplines, icon: <Phone />, color: "#f97316" },
+    { title: "Awareness Articles", count: analytics.awareness, icon: <Heart />, color: "#0d9488" },
+    { title: "Community Posts", count: analytics.forum, icon: <MessageCircle />, color: "#3b82f6" }
+  ];
+
+  const chartData = [
+    { name: "Resources", total: analytics.resources },
+    { name: "Schemes", total: analytics.schemes },
+    { name: "Helplines", total: analytics.helplines },
+    { name: "Awareness", total: analytics.awareness },
+    { name: "Community", total: analytics.forum }
+  ];
+
   return (
     <div className="dashboard-page">
       <header className="dashboard-header">
         <div>
           <h1>Admin Dashboard</h1>
-          <p>Manage Women Support Resources</p>
+          <p>Manage and monitor Women Support Awareness Portal</p>
         </div>
+
         <button onClick={handleLogout}>
           <LogOut size={18} /> Logout
         </button>
       </header>
 
       <main className="dashboard-content">
+
         <section className="dashboard-stats">
-          <div className="stat-card">
-            <h2>{resources.length}</h2>
-            <p>Total Resources</p>
+          {statCards.map((stat) => (
+            <div
+              className="stat-card"
+              key={stat.title}
+              style={{ borderTop: `4px solid ${stat.color}` }}
+            >
+              <div style={{ color: stat.color }}>{stat.icon}</div>
+              <h2>{stat.count}</h2>
+              <p>{stat.title}</p>
+            </div>
+          ))}
+        </section>
+
+        <section className="analytics-chart">
+          <h2>Portal Activity Analytics</h2>
+          <p>Overview of content available across the portal</p>
+
+          <div style={{ width: "100%", height: 320 }}>
+            <ResponsiveContainer>
+              <BarChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" />
+                <YAxis allowDecimals={false} />
+                <Tooltip />
+                <Bar
+                  dataKey="total"
+                  fill="#c026d3"
+                  radius={[8, 8, 0, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
         </section>
 
@@ -202,8 +308,8 @@ function AdminDashboard() {
         <section className="resource-list">
           <div className="resource-list-heading">
             <h2>Manage Resources</h2>
-            <button onClick={loadResources}>
-              <RefreshCw size={16} /> Refresh
+            <button onClick={refreshDashboard}>
+              <RefreshCw size={16} /> Refresh Dashboard
             </button>
           </div>
 
