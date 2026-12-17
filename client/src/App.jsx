@@ -1,4 +1,4 @@
-
+﻿import './App.css';
 import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import {
@@ -118,14 +118,14 @@ function Home() {
                 {item.icon}
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                Explore →
+                Explore â†’
               </Link>
             ))}
         </div>
       </section>
 
       <footer>
-        <p>© 2026 Women Support & Awareness Portal</p>
+        <p>Â© 2026 Women Support & Awareness Portal</p>
       </footer>
     </div>
   );
@@ -150,7 +150,7 @@ function Helplines() {
 
   return (
     <div className="page-container">
-      <Link to="/">← Back to Home</Link>
+      <Link to="/">â† Back to Home</Link>
       <h1>Emergency Helplines</h1>
 
       {loading && <p>Loading helplines...</p>}
@@ -187,7 +187,7 @@ function Schemes() {
 
   return (
     <div className="page-container">
-      <Link to="/">← Back to Home</Link>
+      <Link to="/">â† Back to Home</Link>
       <h1>Government Schemes for Women</h1>
 
       {loading && <p>Loading schemes...</p>}
@@ -226,7 +226,7 @@ function Awareness() {
 
   return (
     <div className="page-container">
-      <Link to="/">← Back to Home</Link>
+      <Link to="/">â† Back to Home</Link>
       <h1>Women's Rights & Awareness</h1>
 
       {loading && <p>Loading awareness information...</p>}
@@ -307,13 +307,13 @@ function Resources() {
           Women Support Portal
         </Link>
         <Link to="/" className="resources-back">
-          ← Back to Home
+          â† Back to Home
         </Link>
       </nav>
 
       <section className="resources-hero">
         <span className="resources-tag">
-          SUPPORT • GUIDANCE • EMPOWERMENT
+          SUPPORT â€¢ GUIDANCE â€¢ EMPOWERMENT
         </span>
         <h1>Support & Resource Centre</h1>
         <p>
@@ -413,7 +413,7 @@ function Resources() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Visit Website <span>↗</span>
+                    Visit Website <span>â†—</span>
                   </a>
                 )}
               </article>
@@ -434,7 +434,7 @@ function Resources() {
 function SOS() {
   return (
     <div className="page-container sos-page">
-      <Link to="/">← Back to Home</Link>
+      <Link to="/">â† Back to Home</Link>
 
       <div className="sos-header">
         <AlertTriangle size={55} />
@@ -456,7 +456,7 @@ function SOS() {
       <div className="sos-call-card">
         <h2>National Emergency Number</h2>
         <div className="sos-number">112</div>
-        <p>Police • Fire • Ambulance • Emergency assistance</p>
+        <p>Police â€¢ Fire â€¢ Ambulance â€¢ Emergency assistance</p>
 
         <a href="tel:112" className="sos-call-button">
           <Phone size={21} />
@@ -628,7 +628,7 @@ function CommunityForum() {
 
   return (
     <div className="page-container forum-page">
-      <Link to="/">← Back to Home</Link>
+      <Link to="/">â† Back to Home</Link>
 
       <div className="forum-header">
         <MessageCircle size={48} />
@@ -806,3 +806,4 @@ function App() {
 }
 
 export default App;
+
