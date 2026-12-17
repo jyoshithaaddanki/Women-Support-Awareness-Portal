@@ -1,145 +1,153 @@
-# 💜 Women Support & Awareness Portal
+# 🌸 WOMEN SUPPORT & AWARENESS PORTAL 🌸
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/Women-Empowerment-purple?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Safety-Awareness-pink?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Project-Full%20Stack-blueviolet?style=for-the-badge" />
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=28&duration=3000&pause=1000&color=EC4899&center=true&vCenter=true&width=700&lines=Empowering+Women+%F0%9F%8C%B8;Creating+Awareness+%F0%9F%92%9C;Building+a+Safer+Future+%E2%9C%A8" />
 
-### 🌸 Empowering Women. Creating Awareness. Building a Safer Future.
+### 💗 Empowering Women Through Awareness, Support & Safety
 
-A full-stack web application designed to support and empower women through safety awareness, emergency helpline information, useful resources, and government scheme information.
+A digital platform designed to provide women with essential information, emergency support, government schemes and helpful resources — all in one place.
+
+<br/>
+
+[![Live Website](https://img.shields.io/badge/🌐_LIVE_WEBSITE-Visit_Now-EC4899?style=for-the-badge)](https://women-support-awareness-portal-2.onrender.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-9333EA?style=for-the-badge&logo=github)](https://github.com/jyoshithaaddanki/Women-Support-Awareness-Portal)
 
 </div>
 
 ---
 
-## 🌟 About The Project
+## 💜 ABOUT THE PROJECT
 
-The **Women Support & Awareness Portal** is developed to provide women with easy access to important safety information and helpful resources.
+Women Support & Awareness Portal is a web application created to help women access important support services and useful information easily.
 
-The platform also provides secure admin management to maintain and manage portal information.
+The platform brings together emergency helplines, government schemes, awareness information and helpful resources in a simple and user-friendly environment.
 
-## ✨ Key Features
+## ✨ KEY FEATURES
 
-| Feature | Description |
+| 🌷 Feature | 💖 Description |
 |---|---|
-| 🛡️ Safety Awareness | Provides women safety awareness information |
-| 📞 Emergency Helplines | Displays important emergency contact numbers |
-| 📚 Useful Resources | Provides helpful resources for women |
-| 🏛️ Government Schemes | Shares information about government schemes |
+| 🏠 Home Page | Attractive and user-friendly interface |
+| 🚨 Emergency Helplines | Quick access to emergency contact information |
+| 📚 Government Schemes | Information about government welfare schemes |
+| 🌸 Awareness | Helpful women awareness information |
+| 📖 Resources | Useful support resources |
+| 🔍 Search | Search for information easily |
 | 🔐 Admin Authentication | Admin registration and secure login |
-| 📊 Admin Dashboard | Helps administrators manage portal information |
+| ➕ Add Resources | Add new resources |
+| ✏️ Edit Resources | Update existing resources |
+| 🗑️ Delete Resources | Remove resources |
+| 📱 Responsive Design | Supports mobile and desktop screens |
 
-## 💻 Tech Stack
+## 🛠️ TECHNOLOGIES USED
 
-<div align="center">
-
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+### 💗 Frontend
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
+### 💜 Backend
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Authentication-000000?style=for-the-badge&logo=jsonwebtokens)
 
-</div>
+### 💙 Tools & Deployment
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
 
-## 📂 Project Structure
+---
+
+## 🌐 LIVE PROJECT LINKS
+
+**Frontend Website**
+
+https://women-support-awareness-portal-2.onrender.com
+
+**Backend API**
+
+https://women-support-awareness-portal-1-64x7.onrender.com
+
+**GitHub Repository**
+
+https://github.com/jyoshithaaddanki/Women-Support-Awareness-Portal
+
+---
+
+## 📂 PROJECT STRUCTURE
 
 ```text
 Women-Support-Awareness-Portal/
 │
 ├── client/
-│   ├── public/
 │   ├── src/
-│   │   ├── assets/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   └── App.css
+│   ├── public/
 │   └── package.json
 │
 ├── server/
-│   ├── config/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
 │   ├── server.js
 │   └── package.json
 │
-├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation & Setup
+## ⚙️ HOW TO RUN LOCALLY
 
-### 1️⃣ Clone Repository
+**1. Clone Repository**
 
 ```bash
 git clone https://github.com/jyoshithaaddanki/Women-Support-Awareness-Portal.git
-cd Women-Support-Awareness-Portal
 ```
 
-### 2️⃣ Frontend Setup
+**2. Backend Setup**
 
 ```bash
-cd client
+cd Women-Support-Awareness-Portal/server
 npm install
-npm run dev
+npm start
 ```
 
-### 3️⃣ Backend Setup
+Configure MongoDB connection and JWT secret using your environment variables.
+
+**3. Frontend Setup**
 
 Open another terminal:
 
 ```bash
-cd server
+cd Women-Support-Awareness-Portal/client
 npm install
 npm run dev
 ```
 
-### 4️⃣ Environment Configuration
+## 🎯 PROJECT OBJECTIVE
 
-Create a `.env` file inside the `server` folder and configure the required MongoDB connection and JWT secret variables.
+To create an accessible digital platform that empowers women by providing awareness, safety information, government support details and useful resources.
 
-**Never upload your `.env` file or secret credentials to GitHub.**
+## 🚀 FUTURE ENHANCEMENTS
 
-## 🎯 Project Objective
+- 🌐 Multiple language support
+- 💬 User feedback and support
+- 📍 More local support resources
+- 📚 Expanded awareness content
+- ✨ Additional user-friendly features
 
-- Promote women's safety awareness.
-- Make emergency information easily accessible.
-- Provide useful resources and scheme information.
-- Build a user-friendly platform for women empowerment.
+## 👩‍💻 DEVELOPER
 
-## 🚀 Future Enhancements
+**Women Support & Awareness Portal**
 
-- User registration and login.
-- Location-based emergency assistance.
-- More awareness resources.
-- Improved admin analytics.
-
-## 👩‍💻 Developed By
-
-<div align="center">
-
-### 💜 Jyoshitha
-
-B.Tech – Computer Science and Engineering
-
-[![GitHub](https://img.shields.io/badge/GitHub-jyoshithaaddanki-181717?style=for-the-badge&logo=github)](https://github.com/jyoshithaaddanki)
-
-</div>
+Developed with 💗 to promote women's empowerment, safety and awareness.
 
 ---
 
 <div align="center">
 
-### 🌷 Together We Can Create A Safer World! 🌷
+### 🌸 EMPOWERING WOMEN • CREATING AWARENESS • BUILDING A SAFER FUTURE 🌸
 
-**Made with 💜 for Women Empowerment**
+**Thank you for visiting this project! 💜**
+
+![Made with Love](https://img.shields.io/badge/Made_with-💗_Love-EC4899?style=for-the-badge)
 
 </div>
