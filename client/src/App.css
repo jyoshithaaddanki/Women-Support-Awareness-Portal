@@ -1,95 +1,64 @@
 
-/* PROFESSIONAL INNER PAGES - ROSE & LAVENDER */
+/* EXPLORE INNER PAGES - MATCH HOME PAGE THEME ONLY */
 
-.page-container:not(.home-page):not(.sos-page):not(.forum-page) {
+.page-container:not(.sos-page):not(.forum-page) {
   min-height: 100vh;
   padding: 45px 7%;
-  background: linear-gradient(135deg, #fff4f8 0%, #f5edff 55%, #fff8fc 100%);
-  color: #44304b;
+  background: linear-gradient(120deg, #f8e1f1, #eadcf8, #fff0f6);
+  color: #55364f;
 }
 
-.page-container > a:first-child {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 28px;
-  padding: 10px 18px;
-  border-radius: 25px;
-  background: white;
-  color: #963b79;
-  font-weight: 600;
-  box-shadow: 0 4px 15px rgba(105,48,112,.09);
-}
-
-.page-container > h1 {
-  margin: 5px 0 30px;
+.page-container:not(.sos-page):not(.forum-page) > a:first-child {
+  display: inline-block;
+  margin-bottom: 25px;
+  padding: 10px 20px;
+  background: #fff;
   color: #87366f;
-  font-size: clamp(27px, 4vw, 38px);
-  font-weight: 750;
+  border-radius: 25px;
+  box-shadow: 0 4px 14px rgba(105,48,112,.10);
+  font-weight: 600;
 }
 
-.category-grid {
+.page-container:not(.sos-page):not(.forum-page) > h1 {
+  color: #87366f;
+  font-size: 34px;
+  margin-bottom: 30px;
+}
+
+.page-container:not(.sos-page):not(.forum-page) .category-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  margin-top: 28px;
+  gap: 25px;
+  margin-top: 25px;
 }
 
-.category-card {
-  padding: 26px;
-  border: 1px solid #eed9eb;
+.page-container:not(.sos-page):not(.forum-page) .category-card {
+  background: #fffafd;
+  padding: 27px;
+  border: 1px solid #ecd5e9;
   border-radius: 20px;
-  background: rgba(255,255,255,.94);
-  box-shadow: 0 8px 25px rgba(105,48,112,.09);
-  transition: transform .25s ease, box-shadow .25s ease;
+  box-shadow: 0 8px 24px rgba(105,48,112,.10);
+  transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.category-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 30px rgba(150,59,121,.16);
+.page-container:not(.sos-page):not(.forum-page) .category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 13px 28px rgba(135,54,111,.17);
 }
 
-.category-card h2,
-.category-card h3 {
+.page-container:not(.sos-page):not(.forum-page) .category-card h2,
+.page-container:not(.sos-page):not(.forum-page) .category-card h3 {
+  color: #963b79;
   margin-bottom: 12px;
-  color: #87366f;
-  font-size: 21px;
 }
 
-.category-card p {
-  margin: 9px 0;
-  color: #715d77;
+.page-container:not(.sos-page):not(.forum-page) .category-card p {
+  color: #66516b;
   line-height: 1.7;
 }
 
-.category-card a,
-.category-card button {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 10px 18px;
-  border: none;
-  border-radius: 25px;
-  background: linear-gradient(100deg, #963b79, #a45bb0);
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.page-container > p {
-  color: #715d77;
-  line-height: 1.7;
-}
-
-@media (max-width: 600px) {
-  .page-container:not(.home-page):not(.sos-page):not(.forum-page) {
+@media(max-width:600px) {
+  .page-container:not(.sos-page):not(.forum-page) {
     padding: 28px 5%;
-  }
-
-  .category-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .category-card {
-    padding: 21px;
   }
 }
