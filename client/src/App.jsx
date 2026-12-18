@@ -1,4 +1,4 @@
-﻿import './App.css';
+import './App.css';
 import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import {
@@ -76,7 +76,7 @@ function Home() {
       <nav className="navbar">
         <h2>Women Support Portal</h2>
         <div>
-          <Link to="/">Home</Link>{" "}
+          <Link to="/home">Home</Link>{" "}
           <Link to="/helplines">Helplines</Link>{" "}
           <Link to="/schemes">Schemes</Link>{" "}
           <Link to="/sos">SOS Emergency</Link>{" "}
@@ -118,6 +118,7 @@ function Home() {
                 {item.icon}
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
+            {item.number && <strong className="support-more">Helpline: {item.number}</strong>}
                 Explore â†’
               </Link>
             ))}
@@ -131,122 +132,166 @@ function Home() {
   );
 }
 
-// HELPLINES PAGE
-function Helplines() {
-  const [items, setItems] = useState([]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
-
+// Shared details for Helplines, Schemes and Awareness
+function SupportDetails({ item, type, onClose }) {
   useEffect(() => {
-    fetch(`${API_BASE_URL}/api/helplines`)
-      .then(res => {
-        if (!res.ok) throw new Error("Failed");
-        return res.json();
-      })
-      .then(data => setItems(data.data || []))
-      .catch(() => setError("Unable to load helplines."))
-      .finally(() => setLoading(false));
-  }, []);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [onClose]);
+
+  const title = item.title || item.name || "Support Information";
+  const key = title.toLowerCase();
+  const cards = [
+    [/emergency response/, "☎", "Emergency",
+      "Call 112 for an immediate emergency in India.",
+      "Share your location and explain what help you need."],
+    [/beti bachao/, "📚", "Education",
+      "Promotes education and protection of girl children.",
+      "Encourages equal opportunities for girls to learn."],
+    [/sukanya/, "🏦", "Savings",
+      "A savings scheme for eligible girl children.",
+      "A parent or guardian can open an account for an eligible girl."],
+    [/matru vandana/, "🤱", "Maternity",
+      "Provides maternity benefits to eligible women.",
+      "Ask a local Anganwadi or health worker about eligibility."],
+    [/rights/, "⚖", "Legal Rights",
+      "Learn about legal rights and equality.",
+      "Legal aid services can help you understand your options."],
+    [/safety/, "🛡", "Safety",
+      "Know how to reach emergency support.",
+      "For immediate danger in India, call 112."],
+    [/government schemes/, "🏛", "Welfare Schemes",
+      "Explore government programmes for women.",
+      "Check official eligibility and application details."]
+  ];
+  const card = cards.find(([pattern]) => pattern.test(key)) ||
+    [null, "ℹ", "Support", item.description || "Find support information.",
+      "Visit the official resource for more details."];
 
   return (
-    <div className="page-container">
-      <Link to="/">â† Back to Home</Link>
-      <h1>Emergency Helplines</h1>
-
-      {loading && <p>Loading helplines...</p>}
-      {error && <p>{error}</p>}
-
-      {items.map((item, index) => (
-        <div className="category-card" key={item._id || index}>
-          <h3>{item.name}</h3>
-          <p>{item.description}</p>
-          <h2>{item.number}</h2>
-          <a href={`tel:${item.number}`}>Call {item.number}</a>
+    <div className="support-overlay" onClick={onClose}>
+      <section className="support-modal" role="dialog"
+        aria-modal="true" aria-label={title}
+        onClick={e => e.stopPropagation()}>
+        <button type="button" className="support-close"
+          aria-label="Close details" onClick={onClose} autoFocus>{"\u00d7"}</button>
+        <div style={{background: "linear-gradient(135deg, #7c3aed, #24143d)",
+          borderRadius: 16, minHeight: 160, display: "flex",
+          alignItems: "center", justifyContent: "center",
+          flexDirection: "column", gap: 8, color: "white"}}>
+          <span style={{fontSize: 58}}>{card[1]}</span>
+          <strong>{card[2]}</strong>
         </div>
-      ))}
+        <h2>{title}</h2>
+        {item.description && <p>{item.description}</p>}
+        {item.number && <a href={"tel:" + item.number}>Call {item.number}</a>}
+        {item.website && /^https?:\/\//i.test(item.website) && (
+          <p><a href={item.website} target="_blank" rel="noreferrer">Official website</a></p>
+        )}
+        <ul style={{paddingLeft: 24, lineHeight: 1.7}}>
+          <li>{card[3]}</li>
+          <li>{card[4]}</li>
+        </ul>
+      </section>
+    </div>
+  );
+}
+function SupportPage({ type, heading, icon }) {
+  const [items, setItems] = useState([]);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState(null);
+  const extraHelplines = [
+    { name: "Women Helpline", number: "181", description: "24-hour support and information for women in distress." },
+    { name: "Women Police Helpline", number: "1091", description: "Police assistance for women facing harassment or danger." },
+    { name: "Child Helpline", number: "1098", description: "Help and protection for children in need." },
+    { name: "Cyber Crime Helpline", number: "1930", description: "Report online financial fraud and cybercrime." },
+    { name: "NCW Women Helpline", number: "14490", description: "Contact the National Commission for Women for assistance." },
+    { name: "Free Legal Aid", number: "15100", description: "Get information and assistance for free legal services." }
+  ];
+
+  const displayItems = type === "helplines"
+    ? [...items, ...extraHelplines.filter(extra =>
+        !items.some(existing => existing.number === extra.number)
+      )]
+    : items;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    setError("");
+    fetch(`${API_BASE_URL}/api/${type}`, { signal: controller.signal })
+      .then(res => {
+        if (!res.ok) throw new Error("Request failed");
+        return res.json();
+      })
+      .then(data => {
+        const list = Array.isArray(data) ? data : data.data;
+        setItems(Array.isArray(list) ? list : []);
+      })
+      .catch(err => {
+        if (err.name !== "AbortError") setError("Unable to load information.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, [type]);
+
+  return (
+    <div className="page-container">
+      <Link to="/home">Back to Home</Link>
+      <h1>{heading}</h1>
+      {loading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
+      {!loading && !error && displayItems.length === 0 && <p>No information available yet.</p>}
+      <div className="category-grid">
+        {displayItems.map((item, index) => (
+          <button type="button" className="category-card support-card"
+            key={item._id || index} onClick={() => setSelected(item)}>
+            {icon}
+            <h3>{item.title || item.name || "Support Information"}</h3>
+            <p>{item.description}</p>
+            {item.number && <strong className="support-more">Helpline: {item.number}</strong>}
+            <span className="support-more">View Details →</span>
+          </button>
+        ))}
+      </div>
+      {selected && <SupportDetails item={selected} type={type}
+        onClose={() => setSelected(null)} />}
     </div>
   );
 }
 
-// GOVERNMENT SCHEMES PAGE
+function Helplines() {
+  return <SupportPage type="helplines" heading="Emergency Helplines" icon={<Phone />} />;
+}
+
 function Schemes() {
-  const [items, setItems] = useState([]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/api/schemes`)
-      .then(res => {
-        if (!res.ok) throw new Error("Failed");
-        return res.json();
-      })
-      .then(data => setItems(data.data || []))
-      .catch(() => setError("Unable to load schemes."))
-      .finally(() => setLoading(false));
-  }, []);
-
-  return (
-    <div className="page-container">
-      <Link to="/">â† Back to Home</Link>
-      <h1>Government Schemes for Women</h1>
-
-      {loading && <p>Loading schemes...</p>}
-      {error && <p>{error}</p>}
-
-      <div className="category-grid">
-        {items.map((item, index) => (
-          <div className="category-card" key={item._id || index}>
-            <BookOpen />
-            <h3>{item.title || item.name}</h3>
-            <p>{item.description}</p>
-            <p>{item.category}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+  return <SupportPage type="schemes" heading="Government Schemes for Women" icon={<BookOpen />} />;
 }
 
-// AWARENESS PAGE
 function Awareness() {
-  const [items, setItems] = useState([]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/api/awareness`)
-      .then(res => {
-        if (!res.ok) throw new Error("Failed");
-        return res.json();
-      })
-      .then(data => setItems(data.data || []))
-      .catch(() => setError("Unable to load awareness information."))
-      .finally(() => setLoading(false));
-  }, []);
-
-  return (
-    <div className="page-container">
-      <Link to="/">â† Back to Home</Link>
-      <h1>Women's Rights & Awareness</h1>
-
-      {loading && <p>Loading awareness information...</p>}
-      {error && <p>{error}</p>}
-
-      <div className="category-grid">
-        {items.map((item, index) => (
-          <div className="category-card" key={item._id || index}>
-            <ShieldCheck />
-            <h2>{item.title || item.name}</h2>
-            <p>{item.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+  return <SupportPage type="awareness" heading="Women's Rights & Awareness" icon={<ShieldCheck />} />;
 }
-
- 
 function Resources() {
+  const [activeResource, setActiveResource] = useState(null);
+
+  const getArt = (item) => {
+    const category = (item.category || "").toLowerCase();
+    if (/legal|law|right|safety|emergency/.test(category)) return "shield";
+    if (/health|medical|mental|counsel/.test(category)) return "heart";
+    if (/education|skill|scheme|finance/.test(category)) return "book";
+    return "people";
+  };
   const [items, setItems] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -406,6 +451,13 @@ function Resources() {
                   </div>
                 )}
 
+                <button
+                  type="button"
+                  className="resource-details-button"
+                  onClick={() => setActiveResource(item)}
+                >
+                  View Details →
+                </button>
                 {item.website && (
                   <a
                     className="resource-visit"
@@ -422,6 +474,75 @@ function Resources() {
         )}
       </main>
 
+      {activeResource && (
+        <div
+          className="resource-detail-overlay"
+          onClick={() => setActiveResource(null)}
+        >
+          <section
+            className="resource-detail-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeResource.title || "Resource details"}
+            onClick={e => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="resource-detail-close"
+              aria-label="Close details"
+              onClick={() => setActiveResource(null)}
+            >×</button>
+
+            <div className="resource-detail-art">
+              <svg viewBox="0 0 600 220" width="100%" aria-hidden="true">
+                <rect width="600" height="220" fill="#f4e4f5" />
+                <circle cx="110" cy="45" r="80" fill="#e7c4e9" />
+                <circle cx="520" cy="190" r="105" fill="#ddbae6" />
+                <circle cx="300" cy="110" r="82" fill="#fff7fc" />
+                {getArt(activeResource) === "shield" ? (
+                  <g fill="#9955a6">
+                    <path d="M300 43 L355 65 V111 Q350 150 300 177 Q250 150 245 111 V65 Z" />
+                    <path d="M272 109 L292 129 L330 88" fill="none" stroke="white" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+                  </g>
+                ) : getArt(activeResource) === "heart" ? (
+                  <path d="M300 166 C280 148 245 124 245 91 C245 58 282 50 300 78 C318 50 355 58 355 91 C355 124 320 148 300 166Z" fill="#c75c91" />
+                ) : getArt(activeResource) === "book" ? (
+                  <g fill="#9955a6" stroke="#fff7fc" strokeWidth="3">
+                    <path d="M300 78 Q275 60 245 68 V145 Q275 138 300 156Z" />
+                    <path d="M300 78 Q325 60 355 68 V145 Q325 138 300 156Z" />
+                  </g>
+                ) : (
+                  <g fill="#9955a6">
+                    <circle cx="300" cy="80" r="23" />
+                    <path d="M260 151 Q260 108 300 108 Q340 108 340 151Z" />
+                    <circle cx="250" cy="98" r="15" />
+                    <circle cx="350" cy="98" r="15" />
+                  </g>
+                )}
+              </svg>
+            </div>
+
+            <div className="resource-detail-body">
+              <span className="resource-category">
+                {activeResource.category || "General Support"}
+              </span>
+              <h2>{activeResource.title || "Support Resource"}</h2>
+              <p>{activeResource.description || "Helpful support and information."}</p>
+              {activeResource.contact && (
+                <p><strong>Contact:</strong> {activeResource.contact}</p>
+              )}
+              {activeResource.website && (
+                <a
+                  className="resource-visit"
+                  href={activeResource.website}
+                  target="_blank"
+                  rel="noreferrer"
+                >Visit Website ↗</a>
+              )}
+            </div>
+          </section>
+        </div>
+      )}
       <footer className="resources-footer">
         <Heart size={17} />
         <p>Empowering Women. Building a Safer Tomorrow.</p>
@@ -784,12 +905,25 @@ function CommunityForum() {
   );
 }
 
+function Welcome() {
+  return (
+    <main className="welcome-page">
+      <div className="welcome-content">
+        <p className="welcome-label">WOMEN EMPOWERMENT</p>
+        <h1>Women Support &amp; Awareness Portal</h1>
+        <p>Safety, support and awareness — all in one place.</p>
+        <Link to="/home" className="welcome-button">Explore Portal →</Link>
+      </div>
+    </main>
+  );
+}
 // MAIN APP
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Welcome />} />
+        <Route path="/home" element={<Home />} />
         <Route path="/helplines" element={<Helplines />} />
         <Route path="/schemes" element={<Schemes />} />
         <Route path="/awareness" element={<Awareness />} />
